@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LearnBridge</title>
+<meta name="claude:search" content="LearnBridge is a bilingual (English and Turkish) online learning platform in navy and orange. Browse tutor profiles, book a session, rate the tutor after the session and enroll in recorded mini-courses. A hamburger menu at the top left opens all options.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f6fb;--card:#ffffff;--text:#0f1b3d;--muted:#5b6785;--line:#dde3f0;--pri:#14275c;--pri-t:#fff;--soft:#e8ecf8;--acc:#ea580c;--acc-t:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1430;--card:#121d42;--text:#eaf0ff;--muted:#9aa8cf;--line:#25335f;--pri:#8fb0ff;--pri-t:#0b1430;--soft:#1a2750;--acc:#fb923c;--acc-t:#1c1009}}
+:root[data-theme="dark"]{--bg:#0b1430;--card:#121d42;--text:#eaf0ff;--muted:#9aa8cf;--line:#25335f;--pri:#8fb0ff;--pri-t:#0b1430;--soft:#1a2750;--acc:#fb923c;--acc-t:#1c1009}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:1050px;margin:auto;padding:10px 16px;display:flex;gap:14px;align-items:center}
+.logo{font-weight:800;font-size:1.25rem}
+.burger{width:42px;height:42px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.burger span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:270px;background:var(--card);border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .2s;z-index:30;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px 16px;display:flex;flex-direction:column;gap:4px}
+#drawer.open{transform:none}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:25}
+#ov.open{display:block}
+#drawer .logo{padding:4px 10px 14px}
+#drawer h4{margin:16px 10px 6px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mi{background:none;border:0;color:var(--text);padding:11px 12px;border-radius:8px;font:inherit;text-align:left;cursor:pointer}
+.mi.on{background:var(--pri);color:var(--pri-t);font-weight:600}
+.langs{display:flex;gap:8px;padding:0 10px}
+.langs .mi{border:1px solid var(--line);flex:1;text-align:center}
+main{max-width:1050px;margin:auto;padding:20px 16px 60px}
+.hero{background:linear-gradient(135deg,#14275c,#2b4a9b);color:#fff;border-radius:16px;padding:28px 22px;margin-bottom:22px}
+.hero h1{margin:0 0 6px;font-size:1.7rem}.hero p{margin:0;opacity:.85}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+.filters input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.top{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.av{width:48px;height:48px;border-radius:50%;background:var(--pri);color:var(--pri-t);display:grid;place-items:center;font-weight:700;flex:none}
+.card h3{margin:0;font-size:1.05rem}.muted{color:var(--muted);font-size:.9rem}
+.tag{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 10px;font-size:.8rem;margin:2px 4px 2px 0}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
+.btn{background:var(--acc);color:var(--acc-t);border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--text)}
+.btn:disabled{opacity:.4;cursor:default}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.slot{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit}
+.slot.sel{background:var(--pri);color:var(--pri-t);border-color:var(--pri)}
+.slot:disabled{opacity:.4;text-decoration:line-through;cursor:default}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal.open{display:flex}
+.box{background:var(--card);border-radius:16px;padding:22px;max-width:440px;width:100%;max-height:90vh;overflow:auto}
+.stars button{background:none;border:0;font-size:1.8rem;color:var(--line);cursor:pointer;padding:0 2px}
+.stars button.f,.star{color:var(--acc)}
+.bar2{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar2 i{display:block;height:100%;background:var(--acc)}
+.lesson{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
+.ok{font-weight:700}
+.empty{text-align:center;padding:40px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px}
+h2{margin:0 0 14px}
+</style>
+</head>
+<body>
+<div id="ov"></div>
+<aside id="drawer">
+<div class="logo">🌉 LearnBridge</div>
+<h4 data-i="menu"></h4>
+<button class="mi" data-v="tutors" data-i="tutors"></button>
+<button class="mi" data-v="courses" data-i="courses"></button>
+<button class="mi" data-v="mine" data-i="mine"></button>
+<h4 data-i="language"></h4>
+<div class="langs"><button class="mi" data-l="en">English</button><button class="mi" data-l="tr">Türkçe</button></div>
+</aside>
+<header><div class="bar"><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button><span class="logo">🌉 LearnBridge</span></div></header>
+<main>
+<div class="hero"><h1 data-i="heroH"></h1><p data-i="heroP"></p></div>
+<section id="tutors">
+<div class="filters"><input id="q" data-p="search"><select id="sub"></select><select id="sort"><option value="r" data-i="byRating"></option><option value="p" data-i="byPrice"></option></select></div>
+<div class="grid" id="tgrid"></div></section>
+<section id="courses" hidden><h2 data-i="courseH"></h2><div class="grid" id="cgrid"></div></section>
+<section id="mine" hidden><h2 data-i="mine"></h2><div class="grid" id="bgrid"></div></section>
+</main>
+<footer>LearnBridge · Ayberk Saldıroğlu (20224237) &amp; Halit Barış Aslan (20242514)</footer>
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+<script>
+var T={
+en:{menu:"Menu",language:"Language",tutors:"Tutors",courses:"Mini-Courses",mine:"My Sessions",heroH:"Find the right tutor and start learning",heroP:"Live one-on-one sessions and short recorded mini-courses on one platform.",search:"Search tutors or subjects…",byRating:"Sort by rating",byPrice:"Sort by price (low to high)",allSub:"All subjects",courseH:"Recorded Mini-Courses",reviews:"reviews",perHour:"₺ / hour",book:"Book Session",noRes:"No results found.",sessionWith:"Session with ",choose:"Choose an available time slot:",cancel:"Cancel",confirm:"Confirm Booking",sched:"Scheduled",canc:"Cancelled",done:"Completed",markDone:"Mark completed (demo)",rate:"★ Rate",status:"Status: ",noBook:"You have no bookings yet. Book a session from the Tutors page.",rateH:"Rate your session",submit:"Submit",lessons:"lessons",completed:"completed",finish:"Finish",enroll:"Enroll",
+math:"Mathematics",phys:"Physics",py:"Python",ai:"Artificial Intelligence",eng:"English",chem:"Chemistry",bio:"Biology",web:"Web Design",stat:"Statistics",days:["","Mon","Tue","Wed","Thu","Fri","Sat","Sun"]},
+tr:{menu:"Menü",language:"Dil",tutors:"Eğitmenler",courses:"Mini Kurslar",mine:"Derslerim",heroH:"Doğru eğitmeni bul, öğrenmeye başla",heroP:"Canlı özel dersler ve kısa kayıtlı mini kurslar tek platformda.",search:"Eğitmen veya ders ara…",byRating:"Puana göre sırala",byPrice:"Fiyata göre sırala (artan)",allSub:"Tüm dersler",courseH:"Kayıtlı Mini Kurslar",reviews:"yorum",perHour:"₺ / saat",book:"Ders Al",noRes:"Sonuç bulunamadı.",sessionWith:"Ders: ",choose:"Müsait saatlerden birini seç:",cancel:"Vazgeç",confirm:"Rezervasyonu Onayla",sched:"Planlandı",canc:"İptal edildi",done:"Tamamlandı",markDone:"Dersi tamamla (demo)",rate:"★ Puan ver",status:"Durum: ",noBook:"Henüz rezervasyonun yok. Eğitmenler sayfasından ders al.",rateH:"Dersi puanla",submit:"Gönder",lessons:"ders",completed:"tamamlandı",finish:"Bitir",enroll:"Kursa Kaydol",
+math:"Matematik",phys:"Fizik",py:"Python",ai:"Yapay Zeka",eng:"İngilizce",chem:"Kimya",bio:"Biyoloji",web:"Web Tasarım",stat:"İstatistik",days:["","Pzt","Sal","Çar","Per","Cum","Cmt","Paz"]}};
+var TUTORS=[
+{id:1,n:"Elif Yılmaz",s:["math","phys"],p:350,r:4.8,c:42,b:{en:"METU graduate with 6 years of exam-prep and university maths tutoring.",tr:"ODTÜ mezunu, 6 yıllık YKS ve üniversite matematiği tecrübesi."},sl:["1-10:00","1-14:00","3-16:00","5-11:00"]},
+{id:2,n:"Can Demir",s:["py","ai"],p:500,r:4.9,c:31,b:{en:"Software engineer. Python from scratch and machine learning.",tr:"Yazılım mühendisi. Sıfırdan Python ve makine öğrenmesi."},sl:["2-18:00","4-18:00","6-12:00"]},
+{id:3,n:"Sarah Johnson",s:["eng"],p:300,r:4.7,c:58,b:{en:"Native tutor for IELTS and speaking practice.",tr:"IELTS ve konuşma pratiği için native eğitmen."},sl:["1-09:00","2-09:00","3-09:00","4-15:00"]},
+{id:4,n:"Mehmet Kaya",s:["chem","bio"],p:280,r:4.5,c:23,b:{en:"High school and university prep with experiment-based teaching.",tr:"Lise ve üniversiteye hazırlık, deney odaklı anlatım."},sl:["3-19:00","5-17:00","7-14:00"]},
+{id:5,n:"Zeynep Arslan",s:["web","py"],p:420,r:4.6,c:19,b:{en:"Full-stack developer: HTML/CSS/JS and Flask.",tr:"Full-stack geliştirici, HTML/CSS/JS ve Flask."},sl:["1-20:00","4-20:00","6-15:00"]},
+{id:6,n:"Murat Özkan",s:["math","stat"],p:320,r:4.4,c:35,b:{en:"Statistics and probability for data science.",tr:"Veri bilimi için istatistik ve olasılık dersleri."},sl:["2-11:00","3-11:00","5-15:00"]}];
+var COURSES=[
+{id:1,a:"Can Demir",t:{en:"Introduction to Python",tr:"Python’a Giriş"},l:{en:["Setup and first program","Variables and loops","Functions","Mini project"],tr:["Kurulum ve ilk program","Değişkenler ve döngüler","Fonksiyonlar","Mini proje"]}},
+{id:2,a:"Can Demir",t:{en:"Introduction to AI",tr:"Yapay Zekaya Giriş"},l:{en:["What is AI?","Data and models","Your first classifier"],tr:["YZ nedir?","Veri ve model","İlk sınıflandırıcı"]}},
+{id:3,a:"Sarah Johnson",t:{en:"IELTS Speaking Quick Start",tr:"IELTS Speaking Hızlı Başlangıç"},l:{en:["Part 1 strategies","Part 2 short talk","Part 3 discussion"],tr:["Part 1 stratejileri","Part 2 kısa konuşma","Part 3 tartışma"]}},
+{id:4,a:"Zeynep Arslan",t:{en:"HTML and CSS Basics",tr:"HTML ve CSS Temelleri"},l:{en:["Tags","Styles and colors","Flexbox","Responsive page"],tr:["Etiketler","Stil ve renkler","Flexbox","Duyarlı sayfa"]}}];
+var S={bookings:[],prog:{},rates:{},lang:(navigator.language||"en").slice(0,2)=="tr"?"tr":"en"},view="tutors",sel=null;
+try{var raw=localStorage.getItem("lb_state_v3");if(raw){S=JSON.parse(raw)}}catch(e){}
+function save(){try{localStorage.setItem("lb_state_v3",JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function t(k){return T[S.lang][k]}
+function sl(s){return t("days")[+s.split("-")[0]]+" "+s.split("-")[1]}
+function tut(id){return TUTORS.filter(function(x){return x.id==id})[0]}
+function avg(x){var r=S.rates[x.id]||[],sum=x.r*x.c;r.forEach(function(v){sum+=v});return sum/(x.c+r.length)}
+function cnt(x){return x.c+(S.rates[x.id]||[]).length}
+function booked(tid,s){return S.bookings.some(function(b){return b.tid==tid&&b.slot==s&&b.st!="canc"})}
+function drawer(o){$("drawer").classList.toggle("open",o);$("ov").classList.toggle("open",o)}
+function applyLang(){document.documentElement.lang=S.lang;
+document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i)});
+document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=t(e.dataset.p)});
+document.querySelectorAll("[data-l]").forEach(function(b){b.classList.toggle("on",b.dataset.l==S.lang)});
+var cur=$("sub").value,all={};TUTORS.forEach(function(x){x.s.forEach(function(s){all[s]=1})});
+$("sub").innerHTML='<option value="">'+t("allSub")+'</option>'+Object.keys(all).sort(function(a,b){return t(a).localeCompare(t(b))}).map(function(s){return'<option value="'+s+'">'+t(s)+'</option>'}).join("");$("sub").value=cur;
+closeM();show(view)}
+function tutors(){var q=$("q").value.toLowerCase(),sub=$("sub").value,so=$("sort").value;
+var l=TUTORS.filter(function(x){return(!sub||x.s.indexOf(sub)>-1)&&(x.n+" "+x.s.map(t).join(" ")).toLowerCase().indexOf(q)>-1});
+l.sort(function(a,b){return so=="p"?a.p-b.p:avg(b)-avg(a)});
+$("tgrid").innerHTML=l.length?l.map(function(x){return'<div class="card"><div class="top"><div class="av">'+x.n.split(" ").map(function(w){return w[0]}).join("")+'</div><div><h3>'+x.n+'</h3><span class="muted"><span class="star">★</span> '+avg(x).toFixed(1)+' ('+cnt(x)+' '+t("reviews")+')</span></div></div>'+x.s.map(function(s){return'<span class="tag">'+t(s)+'</span>'}).join("")+'<p class="muted">'+x.b[S.lang]+'</p><div class="row"><b>'+x.p+' '+t("perHour")+'</b><button class="btn" onclick="openBook('+x.id+')">'+t("book")+'</button></div></div>'}).join(""):'<div class="empty">'+t("noRes")+'</div>'}
+function openBook(id){var x=tut(id);sel=null;
+$("box").innerHTML='<h3>'+t("sessionWith")+x.n+'</h3><p class="muted">'+t("choose")+'</p><div class="slots">'+x.sl.map(function(s){return'<button class="slot" '+(booked(id,s)?"disabled":"")+' onclick="pick(this,\''+s+'\')">'+sl(s)+'</button>'}).join("")+'</div><div class="row"><button class="btn alt" onclick="closeM()">'+t("cancel")+'</button><button class="btn" id="ok" disabled onclick="book('+id+')">'+t("confirm")+'</button></div>';
+$("modal").classList.add("open")}
+function pick(el,s){sel=s;document.querySelectorAll(".slot").forEach(function(b){b.classList.remove("sel")});el.classList.add("sel");$("ok").disabled=false}
+function book(id){S.bookings.push({tid:id,slot:sel,st:"sched"});save();closeM();show("mine")}
+function closeM(){$("modal").classList.remove("open")}
+function mine(){var h="";S.bookings.forEach(function(b,i){var x=tut(b.tid),act="";
+if(b.st=="sched")act='<button class="btn alt" onclick="setSt('+i+',\'canc\')">'+t("cancel")+'</button><button class="btn" onclick="setSt('+i+',\'done\')">'+t("markDone")+'</button>';
+else if(b.st=="done"&&!b.rated)act='<button class="btn" onclick="openRate('+i+')">'+t("rate")+'</button>';
+else if(b.rated)act='<span class="star">'+"★".repeat(b.rated)+'</span>';
+h+='<div class="card"><h3>'+x.n+'</h3><div class="muted">'+sl(b.slot)+' · '+t(x.s[0])+'</div><p class="'+(b.st=="done"?"ok":"muted")+'">'+t("status")+t(b.st)+'</p><div class="row">'+act+'</div></div>'});
+$("bgrid").innerHTML=h||'<div class="empty">'+t("noBook")+'</div>'}
+function setSt(i,s){S.bookings[i].st=s;save();mine()}
+function openRate(i){$("box").innerHTML='<h3>'+t("rateH")+'</h3><div class="stars" id="st">'+[1,2,3,4,5].map(function(n){return'<button onclick="setR('+n+')">★</button>'}).join("")+'</div><div class="row"><button class="btn alt" onclick="closeM()">'+t("cancel")+'</button><button class="btn" id="rb" disabled onclick="rate('+i+')">'+t("submit")+'</button></div>';window._rv=0;$("modal").classList.add("open")}
+function setR(n){window._rv=n;document.querySelectorAll("#st button").forEach(function(b,k){b.classList.toggle("f",k<n)});$("rb").disabled=false}
+function rate(i){var b=S.bookings[i];b.rated=window._rv;(S.rates[b.tid]=S.rates[b.tid]||[]).push(window._rv);save();closeM();mine()}
+function courses(){$("cgrid").innerHTML=COURSES.map(function(c){var d=S.prog[c.id],ls=c.l[S.lang],pct=d?Math.round(d.length/ls.length*100):0;
+var lessons=d?ls.map(function(x,k){var f=d.indexOf(k)>-1;return'<div class="lesson"><span>'+(f?"✅ ":"▶ ")+x+'</span>'+(f?'':'<button class="btn alt" onclick="doneL('+c.id+','+k+')">'+t("finish")+'</button>')+'</div>'}).join(""):"";
+return'<div class="card"><h3>'+c.t[S.lang]+'</h3><div class="muted">'+c.a+' · '+ls.length+' '+t("lessons")+'</div>'+(d?'<div class="bar2"><i style="width:'+pct+'%"></i></div><div class="muted" style="margin:4px 0 8px">'+pct+'% '+t("completed")+'</div>'+lessons:'<div class="row"><span></span><button class="btn" onclick="enroll('+c.id+')">'+t("enroll")+'</button></div>')+'</div>'}).join("")}
+function enroll(id){S.prog[id]=[];save();courses()}
+function doneL(id,k){S.prog[id].push(k);save();courses()}
+function show(v){view=v;["tutors","courses","mine"].forEach(function(x){$(x).hidden=x!=v});
+document.querySelectorAll("[data-v]").forEach(function(b){b.classList.toggle("on",b.dataset.v==v)});
+if(v=="tutors")tutors();if(v=="courses")courses();if(v=="mine")mine()}
+document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){show(b.dataset.v);drawer(false)}});
+document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){S.lang=b.dataset.l;save();applyLang();drawer(false)}});
+$("burger").onclick=function(){drawer(true)};$("ov").onclick=function(){drawer(false)};
+["q","sub","sort"].forEach(function(i){$(i).oninput=tutors});
+$("modal").onclick=function(e){if(e.target==$("modal"))closeM()};
+applyLang();
+</script>
+</body>
+</html>
